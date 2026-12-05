@@ -1,13 +1,29 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Brown Portal Hub</title>
+  <link rel="stylesheet" href="/src/style.css">
 </head>
 <body>
-  <h1>Brown Portal Hub</h1>
-  <p>Coming soon.</p>
-  <p>Coming soon.</p>
+  <header>
+    <h1>Brown Portal Hub</h1>
+  </header>
+  <main>
+    <input type="search" id="search" placeholder="Search...">
+
+    <ul id="links">
+      <li><a href="https://www.brown.edu">Brown University Home</a></li>
+      <li><a href="https://canvas.brown.edu">Canvas</a></li>
+      <li><a href="https://cab.brown.edu">Courses@Brown</a></li>
+      <li><a href="https://library.brown.edu">Brown Library</a></li>
+      <li><a href="https://dining.brown.edu">Brown Dining</a></li>
+    </ul>
+
+    <p id="no-results" hidden>No matching links.</p>
+  </main>
+
+  <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
-
