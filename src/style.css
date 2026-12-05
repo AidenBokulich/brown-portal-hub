@@ -1,35 +1,84 @@
+/* Colors from the mockup, kept in one place so they're easy to change */
+:root {
+  --sky-dark: #00b3df;
+  --sky-light: #89dfee;
+  --red: #ed1a2f;
+  --yellow: #ffbf00;
+  --text: #0b2f45;
+  --muted: #5b7282;
+  --border: #d6e3ea;
+}
+
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-  background: #faf7f2;
-  color: #2b2118;
+  background: #fff;
+  color: var(--text);
 }
-header {
-  background: #4e3629; /* Brown */
-  color: #fff;
-  padding: 24px 32px;
+
+/* Top block: blue gradient, dark at the top fading to light */
+.hero {
+  height: 300px;
+  background: linear-gradient(
+    to bottom,
+    var(--sky-dark) 0%,
+    var(--sky-dark) 12%,
+    var(--sky-light) 80%,
+    var(--sky-light) 100%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative; /* lets the logo be positioned inside this block */
 }
-header h1 {
+
+/* Bear logo: change these three numbers to resize and move it */
+.hero-logo {
+  --logo-height: 260px; /* size: width follows automatically, so it never stretches */
+  --logo-top: 20px;     /* distance from the top of the blue block */
+  --logo-left: 24px;    /* distance from the left edge */
+
+  position: absolute;
+  top: var(--logo-top);
+  left: var(--logo-left);
+  height: var(--logo-height);
+  width: auto;          /* keeps the original aspect ratio */
+}
+.hero h1 {
   margin: 0;
-  font-size: 2rem;
+  font-size: 3rem;
+  color: var(--text);
 }
+
+/* The two solid stripes under the blue block */
+.stripe-red {
+  height: 75px;
+  background: var(--red);
+}
+.stripe-yellow {
+  height: 42px;
+  background: var(--yellow);
+}
+
 main {
   max-width: 800px;
   margin: 40px auto;
   padding: 0 24px;
 }
+
 #search {
   width: 100%;
   padding: 12px 16px;
   font-size: 1rem;
-  border: 1px solid #c9bfb3;
+  border: 1px solid var(--border);
   border-radius: 8px;
   box-sizing: border-box;
 }
 #search:focus {
   outline: none;
-  border-color: #4e3629;
+  border-color: var(--sky-dark);
 }
+
 #links {
   list-style: none;
   padding: 0;
@@ -42,18 +91,19 @@ main {
   display: block;
   padding: 14px 16px;
   background: #fff;
-  border: 1px solid #e5ddd3;
+  border: 1px solid var(--border);
   border-radius: 8px;
-  color: #4e3629;
+  color: var(--text);
   text-decoration: none;
   font-weight: 500;
 }
 #links a:hover {
-  border-color: #4e3629;
+  border-color: var(--red);
 }
 #links li[hidden] {
   display: none;
 }
+
 #no-results {
-  color: #8a7a6b;
+  color: var(--muted);
 }
